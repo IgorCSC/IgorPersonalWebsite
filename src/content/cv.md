@@ -4,7 +4,7 @@ I am an **applied AI researcher** working with auditable and explainable AI solu
 
 ## Experience
 
-### Applied AI Researcher, [CIAAM](https://sites.usp.br/ciagp/)
+### Applied AI Researcher, [CIAAM](https://ciaam.usp.br/en/)
 
 _Aug 2026 – Present_ · São Paulo
 
