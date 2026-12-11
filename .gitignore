@@ -17,3 +17,6 @@ node_modules/
 
 # claude code (personal, per-project)
 .claude/settings.local.json
+
+# personal notes
+GuideToPost.md
