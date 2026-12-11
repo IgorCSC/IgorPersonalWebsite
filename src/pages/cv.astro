@@ -1,8 +1,68 @@
 ---
 import Base from '../layouts/Base.astro';
-import ComingSoon from '../components/ComingSoon.astro';
+import { Content } from '../content/cv.md';
+
+/*
+  The CV is one markdown file, `src/content/cv.md` -- edit it there. It has no
+  `# name` heading: the masthead already carries the name, and is the page's h1.
+  The email is written out in words, as on the landing page, to defeat address
+  scrapers -- do not turn it into a `mailto:`.
+*/
 ---
 
-<Base title="CV — Igor de Camargo e Souza Câmara" description="Curriculum vitae of Igor de Camargo e Souza Câmara.">
-  <ComingSoon section="the CV" />
+<Base
+  title="CV — Igor de Camargo e Souza Câmara"
+  description="Curriculum vitae of Igor de Camargo e Souza Câmara — applied AI researcher working on explainable AI for law."
+>
+  <div class="cv prose mx-auto flex max-w-prose flex-col pt-6 text-body">
+    <Content />
+  </div>
 </Base>
+
+{/*
+  The CV's own rhythm. Posts space every block evenly (the flex gap on
+  `.prose`); a CV reads better when each job hangs together -- heading, dates,
+  roles and bullets close, wider gaps between jobs and wider still between
+  sections. So the gap is dropped here and spacing comes from margins keyed to
+  the markdown's structure. `.prose.cv` outranks the shared `.prose > *` reset.
+*/}
+<style is:global>
+  .prose.cv > * + * {
+    margin-top: 1.25rem;
+  }
+
+  /* Sections, and the first thing under each heading. */
+  .prose.cv > h2 {
+    margin-top: 2.75rem;
+  }
+  .prose.cv > h2 + * {
+    margin-top: 0.75rem;
+  }
+
+  /* Jobs. */
+  .prose.cv > h3 {
+    margin-top: 2rem;
+  }
+  .prose.cv > h2 + h3 {
+    margin-top: 1rem;
+  }
+
+  /* The dates-and-place line straight under a job title: tight and quieter. */
+  .prose.cv > h3 + p {
+    margin-top: 0.125rem;
+    font-size: var(--text-meta);
+    color: rgb(0 0 0 / 0.6);
+  }
+  .prose.cv > h3 + ul,
+  .prose.cv > h3 + p + p {
+    margin-top: 0.75rem;
+  }
+
+  /* A role title and its bullets; the next role a little further down. */
+  .prose.cv > p + ul {
+    margin-top: 0.375rem;
+  }
+  .prose.cv > ul + p {
+    margin-top: 1.25rem;
+  }
+</style>

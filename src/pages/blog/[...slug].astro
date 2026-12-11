@@ -21,7 +21,7 @@ const { Content } = await render(post);
 ---
 
 <Base title={`${title} — Igor de Camargo e Souza Câmara`} description={description ?? title}>
-  <article class="pt-6">
+  <article class="mx-auto max-w-prose pt-6 text-body">
     <header class="flex flex-col gap-2">
       <h2 class="m-0 font-display text-section font-medium text-navy/90">{title}</h2>
       <PostMeta post={post} reading class="text-body text-ink/70" />
