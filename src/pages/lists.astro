@@ -1,8 +1,69 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import ComingSoon from '../components/ComingSoon.astro';
+
+/*
+  One entry per file in `src/content/lists/`, ordered by each file's `order`.
+  Adding a list is adding a markdown file there; nothing here has to change.
+*/
+const lists = (await getCollection('lists', ({ data }) => import.meta.env.DEV || !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
 ---
 
-<Base title="Lists — Igor de Camargo e Souza Câmara" description="Books, films and games that matter to Igor de Camargo e Souza Câmara.">
-  <ComingSoon section="the lists of books, films and games" />
+<Base
+  title="Lists — Igor de Camargo e Souza Câmara"
+  description="Books, poems, music, films and games that were formative to Igor de Camargo e Souza Câmara."
+>
+  {/*
+    EXPERIMENT: the epigraph sits in a right-hand pane the width of the landing
+    page's portrait, mirroring that layout. It comes first in the markup so on a
+    phone it still opens the page, and is moved to column 2 from `md` up.
+  */}
+  <div class="grid gap-gutter pt-6 md:grid-cols-[1fr_var(--spacing-figure)]">
+    {/*
+      The epigraph. The quote is set in italics, so the book title inside it is
+      flipped back to roman -- the usual way to mark a title within italic text.
+    */}
+    <figure class="m-0 flex flex-col gap-2 self-start border-l border-rule pl-5 text-aside md:col-start-2 md:row-start-1">
+      <blockquote class="m-0 italic">
+        <p class="m-0">
+          “These ambiguities, redundancies, and deficiencies recall those attributed by Dr.
+          Franz Kuhn to a certain Chinese encyclopedia called the <em class="not-italic"
+            >Heavenly Emporium of Benevolent Knowledge</em
+          >. In its distant pages it is written that animals are divided into (a) those that
+          belong to the emperor; (b) embalmed ones; (c) those that are trained; (d) suckling
+          pigs; (e) mermaids; (f) fabulous ones; (g) stray dogs; (h) those that are included in
+          this classification; (i) those that tremble as if they were mad; (j) innumerable
+          ones; (k) those drawn with a very fine camel’s-hair brush; (l) etcetera; (m) those
+          that have just broken the flower vase; (n) those that at a distance resemble flies.”
+        </p>
+      </blockquote>
+      <figcaption class="text-meta text-ink/70">
+        — J.L. Borges, “John Wilkins’ Analytical Language”.
+      </figcaption>
+    </figure>
+
+    <div class="flex max-w-prose flex-col gap-5 text-body md:col-start-1 md:row-start-1">
+      <p class="m-0">
+        I find lists interesting as a way of sharing things that we deem important and of
+        revealing our idiosyncratic way of looking at the world. These lists aren't meant to be
+        authoritative canons of their fields, but merely showcase things that were formative to
+        me in some sense.
+      </p>
+
+      <ul class="m-0 flex list-disc flex-col gap-1 pl-5">
+        {lists.map((list) => (
+          <li>
+            <a
+              href={`/lists/${list.id}`}
+              class="text-navy underline underline-offset-2"
+            >
+              {list.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
 </Base>

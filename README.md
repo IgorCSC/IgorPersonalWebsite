@@ -29,6 +29,33 @@ cropped to a landscape box above the prose.
 Components should not hardcode design values; add a token instead, so the sections
 still to be built stay consistent without re-deriving the design.
 
+### Departures from the Figma frames
+
+Changes made after the first implementation, tried out on screen rather than in
+Figma. The tokens in `global.css` note their original Figma value alongside.
+
+- **Body text 1.25rem** (Figma: 1.05rem). EB Garamond's small x-height read small
+  on screen; this also brings the prose to ~75 characters per line.
+  `--text-section` rose to 1.5rem so titles stay above body text.
+- **Portrait keeps its own proportions.** It used to stretch to the prose
+  column's height and was cropped as the copy grew; it now sits at the top of
+  its column, uncropped.
+- **Wider portrait and page column** — `--spacing-figure` 22rem,
+  `--container-column` 66rem — to fill wide screens without lengthening lines.
+  `--spacing-summary` widened to 28rem so the blog index fills the new width.
+- **Masthead padding** (`--spacing-masthead-pad`) gives the wordmark room above
+  and below.
+- **Lists page**: intro, links to one page per category, and the Borges
+  epigraph in a right-hand pane mirroring the landing portrait (marked as an
+  experiment in `src/pages/lists.astro`).
+
+## Content
+
+Blog posts are markdown files in `src/content/blog/`; lists are markdown files
+in `src/content/lists/`, one per category, served at `/lists/<file-name>`. Both
+schemas are in `src/content.config.ts`. Markdown bodies share the `.prose`
+styles at the end of `src/styles/global.css`.
+
 ## License
 
 The MIT License in this repository applies to the site's source code:

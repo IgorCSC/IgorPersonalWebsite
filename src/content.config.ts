@@ -33,4 +33,19 @@ const blog = defineCollection({
       }),
 });
 
-export const collections = { blog };
+/**
+ * The lists. One markdown file per list in `src/content/lists/`; the file name
+ * is the slug, so `books.md` is served at `/lists/books`. `order` sets where the
+ * list sits on the /lists index -- lower comes first.
+ */
+const lists = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/lists' }),
+  schema: z.object({
+    title: z.string(),
+    order: z.number(),
+    description: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, lists };

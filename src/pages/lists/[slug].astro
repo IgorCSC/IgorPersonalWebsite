@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+interface Props {
+  list: CollectionEntry<'lists'>;
+}
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const lists = await getCollection('lists', ({ data }) => import.meta.env.DEV || !data.draft);
+  return lists.map((list) => ({ params: { slug: list.id }, props: { list } }));
+};
+
+const { list } = Astro.props;
+const { title, description } = list.data;
+const { Content } = await render(list);
+
+/* A list whose file has only frontmatter so far gets a placeholder line, not a blank page. */
+const isEmpty = !list.body?.trim();
+---
+
+<Base
+  title={`${title} — Igor de Camargo e Souza Câmara`}
+  description={description ?? `${title} — a list by Igor de Camargo e Souza Câmara.`}
+>
+  <article class="pt-6">
+    <header class="flex flex-col gap-2">
+      <a href="/lists" class="text-meta text-ink/70 no-underline hover:underline hover:underline-offset-2"
+        >← lists</a
+      >
+      <h2 class="m-0 font-display text-section font-medium text-navy/90">{title}</h2>
+    </header>
+
+    <div class="prose mt-6 flex max-w-prose flex-col gap-5 text-body">
+      {isEmpty ? <p class="text-ink/70 italic">Nothing here yet.</p> : <Content />}
+    </div>
+  </article>
+</Base>

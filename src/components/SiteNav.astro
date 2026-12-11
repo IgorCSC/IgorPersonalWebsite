@@ -13,6 +13,11 @@ import { navItems } from '../data/nav';
   spreading to the margins. From `sm` up it is the single centred row of the
   desktop frame again.
 */
+/*
+  The item for the page itself gets `aria-current="page"`; on a page below it
+  (a post under /blog, a list under /lists) the section's item gets
+  `aria-current="true"` instead. Both are styled as current.
+*/
 const current = Astro.url.pathname.replace(/(.+)\/$/, '$1');
 ---
 <nav aria-label="Primary" class="mx-auto w-full max-w-column px-gutter pt-2">
@@ -24,8 +29,8 @@ const current = Astro.url.pathname.replace(/(.+)\/$/, '$1');
         <li>
           <a
             href={item.href}
-            aria-current={current === item.href ? 'page' : undefined}
-            class="text-quiet no-underline transition-colors hover:text-navy aria-[current=page]:text-black"
+            aria-current={current === item.href ? 'page' : item.href !== '/' && current.startsWith(`${item.href}/`) ? 'true' : undefined}
+            class="text-quiet no-underline transition-colors hover:text-navy aria-[current]:text-black"
           >
             {item.label}
           </a>
