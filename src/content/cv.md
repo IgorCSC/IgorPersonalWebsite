@@ -1,6 +1,6 @@
 ## About me
 
-I am an **applied AI researcher** working with auditable and explainable AI solutions to sensitive domains. Currently, I work in the intersection of AI and law. I have work experience with knowledge representation and more traditional data science. I spent several years in the private sector building credit risk and fraud prevention models, including LLM- and VLM-based pipelines that extract signal from unstructured data. I hold a PhD in computer science, master's and bachelor's in philosophy (mathematical logic).
+I am an **applied AI researcher** working with auditable and explainable AI solutions to sensitive domains. Currently, I work in the intersection of AI and law. I have work experience with knowledge representation and more traditional data science. I spent several years in the private sector building credit risk and fraud prevention models, including LLM- and VLM-based pipelines that extract signal from unstructured data. I hold a PhD in computer science, master's and bachelor's in philosophy.
 
 ## Experience
 

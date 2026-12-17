@@ -6,19 +6,9 @@ import portrait from '../assets/portrait_hr.png';
 const title = 'Igor de Camargo e Souza Câmara';
 const description =
   'Personal site of Igor de Camargo e Souza Câmara — senior applied AI researcher in São Paulo, Brazil, working on explainable AI for law and AI policy.';
-
-/*
-  Copy is transcribed verbatim from the Figma frame. The email in the final
-  paragraph is deliberately written out in words to defeat address scrapers --
-  do not turn it into a `mailto:` or reassemble it anywhere in the markup.
-
-  Each paragraph is an HTML string rendered with `set:html`, so it can carry an
-  inline link. Escape `&` as `&amp;` and keep these strings static: never build
-  them from outside input.
-*/
 const link = 'text-navy underline underline-offset-2';
 const paragraphs = [
-"Hello there! I'm <strong>Igor</strong>, first and foremost a <strong>human being</strong> of the <strong>father class</strong>. Currently, I reside with my incredible family in São Paulo, Brazil, where I was born and raised.",
+"Hello there! I'm <strong>Igor</strong>, first and foremost a <strong>human being</strong> of the <strong>father class</strong>. I live with my incredible family in São Paulo, Brazil, where I was born and raised.",
 'My core values are <strong>kindness</strong>, <strong>curiosity</strong>, and promoting <strong>human flourishing</strong> & <strong>autonomy</strong>.',
 `Professionally, I'm a bit all over the place. I have a bachelors and a masters in <strong>Philosophy</strong> and a PhD in <strong>Computer Science</strong>. After graduating, I worked at private companies doing <strong>knowledge engineering</strong> and <strong>data science</strong>. Currently, I work as a senior <strong>applied AI researcher</strong> at <a class="${link}" href="https://ciaam.usp.br/en/" target="_blank" rel="noopener noreferrer">CIAAM</a>, developing explainable AI tooling for law and AI policy and risk monitoring.`,
 'I am interested in literature, photography, music, philosophy, sports and physical activities, hiking and nature, science and economics in general.',
@@ -41,8 +31,12 @@ const paragraphs = [
       {/*
         `sizes` is in rem on purpose: rem resolves against the root font size,
         which scales with the viewport, so these track the real rendered width
-        instead of drifting from it. The md figure is 22rem wide and shows
-        the whole image, uncropped.
+        instead of drifting from it. From `sm` up the figure is 22rem wide (from
+        `md` it shows the whole image, uncropped); below `sm` it is capped at the
+        12.3125rem crop width.
+
+        `quality` is raised above Astro's default because the photo is already
+        soft and low-contrast, and the default WebP encode smudged it further.
 
         Below `md` the same source is cropped to the phone frame's landscape box.
         The source is much taller than that box, so `object-cover` shows only the
@@ -53,7 +47,8 @@ const paragraphs = [
         src={portrait}
         alt="Igor standing among tall tree trunks on a forest trail, a young child perched on his shoulders reaching out toward the bark."
         widths={[420, 524, 840, 1260]}
-        sizes="(min-width: 768px) 22rem, min(100vw, 12.3125rem)"
+        sizes="(min-width: 640px) 22rem, min(100vw, 12.3125rem)"
+        quality={90}
         width={840}
         height={1398}
         loading="eager"
