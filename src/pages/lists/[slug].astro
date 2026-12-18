@@ -24,16 +24,126 @@ const isEmpty = !list.body?.trim();
   title={`${title} — Igor de Camargo e Souza Câmara`}
   description={description ?? `${title} — a list by Igor de Camargo e Souza Câmara.`}
 >
-  <article class="mx-auto max-w-prose pt-6 text-body">
-    <header class="flex flex-col gap-2">
-      <a href="/lists" class="text-meta text-ink/70 no-underline hover:underline hover:underline-offset-2"
-        >← lists</a
-      >
-      <h2 class="m-0 font-display text-section font-medium text-navy/90">{title}</h2>
-    </header>
+  {/*
+    Same two-column grid as /lists: the list on the left, a pane the width of the
+    landing portrait on the right.
 
-    <div class="prose mt-6 flex max-w-prose flex-col gap-5 text-body">
-      {isEmpty ? <p class="text-ink/70 italic">Nothing here yet.</p> : <Content />}
-    </div>
-  </article>
+    A note on an item is a blockquote indented under its bullet in the markdown:
+
+      * Stoner - John Williams
+        > Commentary on Stoner.
+
+    Without JavaScript every note simply reads inline under its item. The script
+    below turns noted items into buttons: from `md` up the selected item's note
+    is shown in the pane; below `md` it opens in place, like an accordion. A list
+    with no notes at all never shows the pane.
+  */}
+  <div class="grid gap-gutter pt-6 md:grid-cols-[1fr_var(--spacing-figure)]">
+    <article class="flex max-w-prose flex-col text-body">
+      <header class="flex flex-col gap-2">
+        <a href="/lists" class="text-meta text-ink/70 no-underline hover:underline hover:underline-offset-2"
+          >← lists</a
+        >
+        <h2 class="m-0 font-display text-section font-medium text-navy/90">{title}</h2>
+      </header>
+
+      <div class="prose list-notes mt-6 flex max-w-prose flex-col gap-5 text-body" data-list-notes>
+        {isEmpty ? <p class="text-ink/70 italic">Nothing here yet.</p> : <Content />}
+      </div>
+    </article>
+
+    <aside
+      id="list-note-pane"
+      class="list-note-pane self-start border-l border-rule pl-5 text-aside md:sticky md:top-6"
+      aria-live="polite"
+      data-list-note-pane
+      hidden
+    >
+      <p class="m-0 text-meta text-ink/70 italic" data-list-note-hint>
+        Select an underlined item to read a note on it.
+      </p>
+      <div class="flex flex-col gap-3" data-list-note-body hidden>
+        <p class="m-0 font-display font-medium text-navy" data-list-note-title></p>
+        <div class="flex flex-col gap-3" data-list-note-text></div>
+      </div>
+    </aside>
+  </div>
 </Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-list-notes]');
+  const pane = document.querySelector<HTMLElement>('[data-list-note-pane]');
+
+  if (root && pane) {
+    const hint = pane.querySelector<HTMLElement>('[data-list-note-hint]')!;
+    const body = pane.querySelector<HTMLElement>('[data-list-note-body]')!;
+    const titleEl = pane.querySelector<HTMLElement>('[data-list-note-title]')!;
+    const textEl = pane.querySelector<HTMLElement>('[data-list-note-text]')!;
+
+    /* Only items whose note is a direct child -- i.e. indented under the bullet. */
+    const items = [...root.querySelectorAll<HTMLLIElement>('li')].filter((li) =>
+      [...li.children].some((child) => child.tagName === 'BLOCKQUOTE'),
+    );
+
+    let selected: HTMLLIElement | null = null;
+
+    const select = (li: HTMLLIElement | null) => {
+      if (selected) {
+        selected.classList.remove('is-open');
+        selected.querySelector('.list-note-toggle')?.setAttribute('aria-expanded', 'false');
+      }
+      selected = li;
+
+      if (!li) {
+        hint.hidden = false;
+        body.hidden = true;
+        textEl.replaceChildren();
+        return;
+      }
+
+      li.classList.add('is-open');
+      const toggle = li.querySelector<HTMLButtonElement>('.list-note-toggle')!;
+      toggle.setAttribute('aria-expanded', 'true');
+
+      /* Copy, not move: the inline note is what a phone shows. */
+      const quote = li.querySelector(':scope > blockquote')!;
+      titleEl.textContent = toggle.textContent?.trim() ?? '';
+      textEl.replaceChildren(...[...quote.childNodes].map((node) => node.cloneNode(true)));
+      hint.hidden = true;
+      body.hidden = false;
+    };
+
+    items.forEach((li) => {
+      /*
+        Everything in the item but its note becomes the button's label. A tight
+        list puts the text straight in the <li>; a loose one (blank lines between
+        items) wraps it in a <p>, which is unwrapped so the button holds phrasing
+        content only.
+      */
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'list-note-toggle';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-controls', pane.id);
+
+      for (const node of [...li.childNodes]) {
+        if (node instanceof Element && node.tagName === 'BLOCKQUOTE') continue;
+        if (node instanceof Element && node.tagName === 'P') {
+          toggle.append(...node.childNodes);
+          node.remove();
+        } else {
+          toggle.append(node);
+        }
+      }
+      li.prepend(toggle);
+      li.classList.add('has-note');
+
+      toggle.addEventListener('click', () => select(selected === li ? null : li));
+    });
+
+    if (items.length > 0) {
+      root.classList.add('is-enhanced');
+      pane.hidden = false;
+    }
+  }
+</script>
